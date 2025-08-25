@@ -1,0 +1,67 @@
+-- --------------------------------------------------
+-- -- 기존 테이블 & 시퀀스 삭제 (존재 시)
+-- --------------------------------------------------
+-- BEGIN
+-- EXECUTE IMMEDIATE 'DROP TABLE users CASCADE CONSTRAINTS';
+-- EXECUTE IMMEDIATE 'DROP TABLE user_roles CASCADE CONSTRAINTS';
+-- EXECUTE IMMEDIATE 'DROP TABLE roles CASCADE CONSTRAINTS';
+-- EXCEPTION
+--     WHEN OTHERS THEN NULL;
+-- END;
+-- /
+-- BEGIN
+-- EXECUTE IMMEDIATE 'DROP SEQUENCE user_seq';
+-- EXECUTE IMMEDIATE 'DROP SEQUENCE role_seq';
+-- EXCEPTION
+--     WHEN OTHERS THEN NULL;
+-- END;
+-- /
+--
+-- --------------------------------------------------
+-- -- 사용자(users): 회원 기본 정보
+-- --------------------------------------------------
+-- CREATE TABLE users (
+--                        id              NUMBER(19)      PRIMARY KEY,     -- 일반 회원가입
+--                        username        VARCHAR2(100)   UNIQUE NOT NULL,  -- 일반 회원가입
+--                        password        VARCHAR2(200),    -- 일반 회원가입
+--                        name            VARCHAR2(100),
+--                        email           VARCHAR2(200)   UNIQUE,    -- 일반 회원가입
+--                        enabled         NUMBER(1)       DEFAULT 1 NOT NULL,
+--                        provider        VARCHAR2(50),       -- 구글 로그인(OAuth2)
+--                        provider_id     VARCHAR2(200),     -- 구글 로그인(OAuth2)
+--                        profile_image   VARCHAR2(500),    -- 구글 로그인(OAuth2)
+--                        created_at      DATE DEFAULT SYSDATE NOT NULL,
+--                        updated_at      DATE,
+--                        deleted         NUMBER(1) DEFAULT 0 NOT NULL  -- 논리 삭제 플래그
+-- );
+-- CREATE SEQUENCE user_seq START WITH 1 INCREMENT BY 1;
+-- --------------------------------------------------
+-- -- 권한(roles): ROLE_USER', 'ROLE_ADMIN'
+-- --------------------------------------------------
+-- CREATE TABLE roles (
+--                        id          NUMBER(19) PRIMARY KEY,
+--                        name        VARCHAR2(50) UNIQUE NOT NULL -- 'ROLE_USER', 'ROLE_ADMIN'
+-- );
+-- --------------------------------------------------
+-- -- 사용자-권한 매핑 user_roles 테이블 (다대다 관계)
+-- --------------------------------------------------
+-- CREATE TABLE user_roles (
+--                             user_id NUMBER NOT NULL,
+--                             role_id NUMBER NOT NULL,
+--                             CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users(id),
+--                             CONSTRAINT fk_role FOREIGN KEY (role_id) REFERENCES roles(id),
+--                             CONSTRAINT pk_user_roles PRIMARY KEY (user_id, role_id)
+-- );
+--
+-- CREATE SEQUENCE role_seq START WITH 1 INCREMENT BY 1;
+-- --------------------------------------------------
+-- -- 초기 롤 데이터
+-- --------------------------------------------------
+-- INSERT INTO roles (id, name) VALUES (1, 'ROLE_USER');
+-- INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN');
+-- --------------------------------------------------
+-- -- 샘플 조회 쿼리
+-- --------------------------------------------------
+-- SELECT * FROM users;
+-- SELECT * FROM user_roles;
+-- SELECT * FROM roles;

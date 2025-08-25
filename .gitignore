@@ -1,0 +1,52 @@
+### secret ###
+application-secret.properties
+
+### Java ###
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+### Gradle ###
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.ipr
+*.iws
+.gradle
+build
+
+### Logs ###
+*.log
+logs/
+
+### OS files ###
+.DS_Store
+Thumbs.db
+
+### Spring Boot ###
+application-secret.properties
+application-local.properties
+
+### Security ###
+# 환경변수나 민감정보가 들어갈 수 있는 파일
+*.env
+*.key
+*.pem
+
+### Cache ###
+bin/
+target/### Example user template template
+### Example user template
+
+# IntelliJ project files
+.idea
+*.iml
+out
+gen
